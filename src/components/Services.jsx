@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, Sparkles, Calendar, Check, ShoppingBag } from 'lucide-react';
 import { salonServices } from '../data/services';
 
@@ -20,9 +20,33 @@ export default function Services({ onBookMultiple, genderFilter = 'All' }) {
     if (sub.gender && sub.gender !== 'All' && sub.gender !== genderFilter) return false;
     const text = `${sub.title} ${item.name}`.toLowerCase();
     if (genderFilter === 'Men' && text.includes('women')) return false;
-    if (genderFilter === 'Women' && (text.includes('men ') || text.includes("men's") || text.includes('beard') || text.includes('mustache') || text.includes('boys'))) return false;
+    if (
+      genderFilter === 'Women' &&
+      (text.includes('men ') ||
+        text.includes("men's") ||
+        text.includes('beard') ||
+        text.includes('mustache') ||
+        text.includes('boys'))
+    ) {
+      return false;
+    }
     return true;
   };
+
+  const availableCategories = useMemo(() => {
+    return salonServices.filter((cat) =>
+      cat.subgroups.some((sub) => sub.items.some((item) => matchesGender(sub, item)))
+    );
+  }, [genderFilter]);
+
+  useEffect(() => {
+    if (
+      availableCategories.length > 0 &&
+      !availableCategories.some((c) => c.category === activeCategory)
+    ) {
+      setActiveCategory(availableCategories[0].category);
+    }
+  }, [genderFilter, availableCategories, activeCategory]);
 
   const displayedSubgroups = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -86,7 +110,7 @@ export default function Services({ onBookMultiple, genderFilter = 'All' }) {
         {/* Category Tabs */}
         {!searchQuery && (
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-10 border-b border-[#2A2A2A]">
-            {salonServices.map((cat) => {
+            {availableCategories.map((cat) => {
               const isActive = cat.category === activeCategory;
               return (
                 <button

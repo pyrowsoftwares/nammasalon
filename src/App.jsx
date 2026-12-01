@@ -34,6 +34,7 @@ export default function App() {
               path="/services"
               element={
                 <ServicesPage
+                  key="services-all"
                   initialGender="All"
                   onBookMultiple={(services) => handleOpenBooking({ services })}
                 />
@@ -43,6 +44,7 @@ export default function App() {
               path="/services/women"
               element={
                 <ServicesPage
+                  key="services-women"
                   initialGender="Women"
                   onBookMultiple={(services) => handleOpenBooking({ services })}
                 />
@@ -52,6 +54,7 @@ export default function App() {
               path="/services/men"
               element={
                 <ServicesPage
+                  key="services-men"
                   initialGender="Men"
                   onBookMultiple={(services) => handleOpenBooking({ services })}
                 />

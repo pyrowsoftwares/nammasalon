@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Calendar } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -18,6 +18,12 @@ export default function Navbar({ onOpenBooking }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     setMobileOpen(false);
@@ -38,6 +44,11 @@ export default function Navbar({ onOpenBooking }) {
             : 'bg-[#0A0A0A]/95'
         }`}
       >
+        {/* Gold Scroll Progress Indicator */}
+        <motion.div
+          style={{ scaleX }}
+          className="h-[2px] origin-left bg-gradient-to-r from-[#997A15] via-[#D4AF37] to-[#F3E5AB]"
+        />
         {/* FIRST NAVBAR: Only Logo + Book Appointment */}
         <div className="border-b border-[#D4AF37]/20 backdrop-blur-md">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">

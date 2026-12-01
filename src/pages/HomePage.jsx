@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, Scissors, Crown, Droplets, HeartHandshake } from 'lucide-react';
 import Hero from '../components/Hero';
 import AboutFounder from '../components/AboutFounder';
@@ -46,15 +47,40 @@ const pillarCards = [
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 28 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: 'easeOut' },
+  },
+};
+
 export default function HomePage({ onOpenBooking }) {
   return (
     <>
       <Hero onOpenBooking={onOpenBooking} />
 
-      {/* Lakmé-Style Runway Category Showcase */}
+      {/* Lakmé-Style Runway Category Showcase (Curated Experiences) */}
       <section className="py-20 bg-[#121212] border-t border-[#D4AF37]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          >
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
                 Curated Experiences
@@ -69,49 +95,67 @@ export default function HomePage({ onOpenBooking }) {
             >
               View Full Price List <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
             {pillarCards.map((card) => {
               const Icon = card.icon;
               return (
-                <Link
+                <motion.div
                   key={card.title}
-                  to={card.to}
-                  className="group rounded-3xl bg-[#1A1A1A] border border-[#2A2A2A] hover:border-[#D4AF37]/60 p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
+                  variants={cardVariants}
+                  whileHover={{ y: -6 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 20 }}
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center group-hover:bg-[#D4AF37]/20 transition-colors">
-                        <Icon className="w-6 h-6 text-[#D4AF37]" />
+                  <Link
+                    to={card.to}
+                    className="group h-full rounded-3xl bg-[#1A1A1A] border border-[#2A2A2A] hover:border-[#D4AF37]/70 hover:shadow-[0_16px_40px_rgba(212,175,55,0.12)] p-7 flex flex-col justify-between transition-all duration-300"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-5">
+                        <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center group-hover:bg-[#D4AF37]/20 group-hover:scale-110 transition-all duration-300">
+                          <Icon className="w-6 h-6 text-[#D4AF37]" />
+                        </div>
+                        <span className="text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold">
+                          {card.subtitle}
+                        </span>
                       </div>
-                      <span className="text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold">
-                        {card.subtitle}
-                      </span>
+                      <h3 className="font-serif text-2xl font-bold text-[#FAF3E0] group-hover:text-[#F3E5AB] transition-colors">
+                        {card.title}
+                      </h3>
+                      <p className="text-sm text-[#FAF3E0]/70 mt-3 leading-relaxed">
+                        {card.description}
+                      </p>
                     </div>
-                    <h3 className="font-serif text-2xl font-bold text-[#FAF3E0] group-hover:text-[#F3E5AB] transition-colors">
-                      {card.title}
-                    </h3>
-                    <p className="text-sm text-[#FAF3E0]/70 mt-3 leading-relaxed">
-                      {card.description}
-                    </p>
-                  </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#2A2A2A] flex items-center justify-between text-xs font-semibold text-[#F3E5AB]">
-                    <span>Explore Department</span>
-                    <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
+                    <div className="mt-6 pt-4 border-t border-[#2A2A2A] flex items-center justify-between text-xs font-semibold text-[#F3E5AB]">
+                      <span>Explore Department</span>
+                      <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1.5 transition-transform duration-300" />
+                    </div>
+                  </Link>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Official Brand Science Spotlight */}
       <section className="py-20 bg-[#0A0A0A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
+          >
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
                 Clinical Hair Science
@@ -126,32 +170,83 @@ export default function HomePage({ onOpenBooking }) {
             >
               Explore Hair Science <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </motion.div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="rounded-3xl overflow-hidden border border-[#D4AF37]/30 bg-[#141414]">
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6 }}
+              className="rounded-3xl overflow-hidden border border-[#D4AF37]/30 bg-[#141414]"
+            >
               <img
                 src="/images/nanoplastia.jpg"
                 alt="Why Nanoplastia Treatment is a Game-Changer"
                 className="w-full h-auto object-cover"
               />
-            </div>
-            <div className="rounded-3xl overflow-hidden border border-[#D4AF37]/30 bg-[#141414]">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6 }}
+              className="rounded-3xl overflow-hidden border border-[#D4AF37]/30 bg-[#141414]"
+            >
               <img
                 src="/images/kerablast.jpg"
                 alt="Kerablast Hair Treatment Myth vs Truth"
                 className="w-full h-auto object-cover"
               />
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      <AboutFounder onOpenBooking={onOpenBooking} />
-      <WhyChooseUs />
-      <InstagramFeed />
-      <Testimonials />
-      <ContactLocation onOpenBooking={onOpenBooking} />
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55 }}
+      >
+        <AboutFounder onOpenBooking={onOpenBooking} />
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55 }}
+      >
+        <WhyChooseUs />
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55 }}
+      >
+        <InstagramFeed />
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55 }}
+      >
+        <Testimonials />
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55 }}
+      >
+        <ContactLocation onOpenBooking={onOpenBooking} />
+      </motion.div>
     </>
   );
 }
