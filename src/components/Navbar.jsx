@@ -30,83 +30,88 @@ export default function Navbar({ onOpenBooking }) {
   }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0A0A0A]/95 backdrop-blur-md shadow-[0_10px_35px_rgba(0,0,0,0.75)]'
-          : 'bg-[#0A0A0A]/90 backdrop-blur-md'
-      }`}
-    >
-      {/* FIRST NAVBAR: Only Logo + Book Appointment */}
-      <div className="border-b border-[#D4AF37]/20">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
-          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-            <img
-              src="/images/logo.jpg"
-              alt="Namma Salon Crest"
-              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border border-[#D4AF37]/50 shrink-0 transition-transform duration-300 group-hover:scale-105"
-            />
-            <div className="min-w-0">
-              <span className="block font-serif text-base sm:text-2xl font-bold tracking-wider text-gold-gradient truncate">
-                NAMMA SALON
-              </span>
-              <span className="block text-[9px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.22em] uppercase text-[#F3E5AB]/80 truncate">
-                By Celebrity Artist Pradip
-              </span>
+    <>
+      <header
+        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+          scrolled
+            ? 'bg-[#0A0A0A]/95 shadow-[0_10px_35px_rgba(0,0,0,0.75)]'
+            : 'bg-[#0A0A0A]/95'
+        }`}
+      >
+        {/* FIRST NAVBAR: Only Logo + Book Appointment */}
+        <div className="border-b border-[#D4AF37]/20 backdrop-blur-md">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+              <img
+                src="/images/logo.jpg"
+                alt="Namma Salon Crest"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border border-[#D4AF37]/50 shrink-0 transition-transform duration-300 group-hover:scale-105"
+              />
+              <div className="min-w-0">
+                <span className="block font-serif text-base sm:text-2xl font-bold tracking-wider text-gold-gradient truncate">
+                  NAMMA SALON
+                </span>
+                <span className="block text-[9px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.22em] uppercase text-[#F3E5AB]/80 truncate">
+                  By Celebrity Artist Pradip
+                </span>
+              </div>
+            </Link>
+
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              <button
+                onClick={() => onOpenBooking()}
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E5C07B] text-[#0A0A0A] font-semibold text-xs sm:text-sm hover:shadow-[0_0_25px_rgba(212,175,55,0.45)] transition-all whitespace-nowrap"
+              >
+                <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span className="sm:hidden">Book Now</span>
+                <span className="hidden sm:inline">Book Appointment</span>
+              </button>
+
+              <button
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open menu"
+                className="lg:hidden p-2 rounded-lg border border-[#D4AF37]/30 text-[#F3E5AB] hover:bg-[#D4AF37]/10 transition-colors"
+              >
+                <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
+              </button>
             </div>
-          </Link>
-
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <button
-              onClick={() => onOpenBooking()}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E5C07B] text-[#0A0A0A] font-semibold text-xs sm:text-sm hover:shadow-[0_0_25px_rgba(212,175,55,0.45)] transition-all whitespace-nowrap"
-            >
-              <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              <span className="sm:hidden">Book Now</span>
-              <span className="hidden sm:inline">Book Appointment</span>
-            </button>
-
-            <button
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
-              className="lg:hidden p-2 rounded-lg border border-[#D4AF37]/30 text-[#F3E5AB] hover:bg-[#D4AF37]/10 transition-colors"
-            >
-              <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
-            </button>
           </div>
         </div>
-      </div>
 
-      {/* SECOND NAVBAR: All Menu Links */}
-      <nav className="hidden lg:block bg-[#0E0E0E]/95 border-b border-[#D4AF37]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-center gap-8">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.to === '/'}
-              className={({ isActive }) =>
-                `relative py-3 text-sm font-medium tracking-wide transition-colors ${
-                  isActive
-                    ? 'text-[#F3E5AB]'
-                    : 'text-[#FAF3E0]/75 hover:text-[#D4AF37]'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <span>{link.label}</span>
-                  {isActive && (
-                    <span className="absolute left-0 right-0 bottom-0 h-0.5 bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB]" />
-                  )}
-                </>
-              )}
-            </NavLink>
-          ))}
-        </div>
-      </nav>
+        {/* SECOND NAVBAR: All Menu Links (Visible & Scrollable on Mobile, Centered on Desktop) */}
+        <nav
+          aria-label="Primary Navigation"
+          className="bg-[#0E0E0E]/95 border-b border-[#D4AF37]/25 backdrop-blur-md"
+        >
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-11 sm:h-12 flex items-center justify-start lg:justify-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar">
+            {navLinks.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.to === '/'}
+                className={({ isActive }) =>
+                  `relative py-2.5 sm:py-3 text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors ${
+                    isActive
+                      ? 'text-[#F3E5AB]'
+                      : 'text-[#FAF3E0]/75 hover:text-[#D4AF37]'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span>{link.label}</span>
+                    {isActive && (
+                      <span className="absolute left-0 right-0 bottom-0 h-0.5 bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB]" />
+                    )}
+                  </>
+                )}
+              </NavLink>
+            ))}
+          </div>
+        </nav>
+      </header>
 
-      {/* Mobile Slide-Out Drawer */}
+      {/* Mobile Slide-Out Drawer (Rendered outside <header> so fixed positioning is never trapped) */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -151,6 +156,7 @@ export default function Navbar({ onOpenBooking }) {
                       key={link.to}
                       to={link.to}
                       end={link.to === '/'}
+                      onClick={() => setMobileOpen(false)}
                       className={({ isActive }) =>
                         `px-3.5 py-3 rounded-xl text-sm font-medium transition-colors ${
                           isActive
@@ -181,6 +187,6 @@ export default function Navbar({ onOpenBooking }) {
           </>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
