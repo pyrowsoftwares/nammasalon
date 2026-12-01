@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="goldSwirl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E5AB" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#997A15" />
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" stroke="url(#goldSwirl)" stroke-width="2" stroke-opacity="0.6" />
+  <path
+    d="M32 78C26 58 38 30 62 28C82 26 94 42 86 60C80 74 62 76 54 66C48 58 54 44 64 46C72 48 74 56 68 62"
+    stroke="url(#goldSwirl)"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M42 88C58 94 82 86 92 66"
+    stroke="url(#goldSwirl)"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M84 24L86 30L92 32L86 34L84 40L82 34L76 32L82 30L84 24Z"
+    fill="#F3E5AB"
+  />
+</svg>
