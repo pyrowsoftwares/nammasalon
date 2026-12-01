@@ -154,7 +154,7 @@ export default function Services({ onBookMultiple, genderFilter = 'All' }) {
                           </p>
                         </div>
 
-                        <div className="pt-4 border-t border-[#2A2A2A] flex items-center justify-between gap-3">
+                        <div className="pt-4 border-t border-[#2A2A2A] flex flex-wrap items-center justify-between gap-3">
                           <div>
                             <span className="text-[10px] uppercase tracking-wider text-[#FAF3E0]/50 block">
                               Price
@@ -164,7 +164,7 @@ export default function Services({ onBookMultiple, genderFilter = 'All' }) {
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 shrink-0">
                             <button
                               onClick={() => toggleBag(item.name)}
                               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${

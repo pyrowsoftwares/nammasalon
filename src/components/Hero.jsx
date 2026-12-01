@@ -101,7 +101,7 @@ export default function Hero({ onOpenBooking }) {
                   <span>{slide.eyebrow}</span>
                 </div>
 
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-wide text-[#FAF3E0]">
+                <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-wide text-[#FAF3E0]">
                   {slide.headline}{' '}
                   <span className="text-gold-gradient italic font-semibold block sm:inline">
                     {slide.highlight}
