@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Sparkles, ArrowRight } from 'lucide-react';
+import ScrollCard from './ScrollCard';
 
 const transformationTabs = [
   {
@@ -129,43 +130,42 @@ export default function Transformations({ onOpenBooking }) {
 
         {/* Before / After Cards */}
         <div className="grid md:grid-cols-2 gap-6">
-          {current.items.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-3xl bg-[#181818] border border-[#2A2A2A] hover:border-[#D4AF37]/40 p-6 sm:p-8 transition-colors"
-            >
-              <div className="flex items-center justify-between gap-4 mb-5">
-                <h3 className="font-serif text-2xl font-semibold text-[#FAF3E0]">
-                  {item.title}
-                </h3>
-                <Sparkles className="w-5 h-5 text-[#D4AF37] shrink-0" />
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-4 mb-6">
-                <div className="rounded-2xl bg-[#121212] border border-[#2A2A2A] p-4">
-                  <span className="text-[11px] uppercase tracking-wider text-[#FAF3E0]/50 font-semibold">
-                    Before
-                  </span>
-                  <p className="text-sm text-[#FAF3E0]/80 mt-1.5">{item.before}</p>
+          {current.items.map((item, idx) => (
+            <ScrollCard key={item.title} index={idx}>
+              <div className="h-full rounded-3xl bg-[#181818] border border-[#2A2A2A] hover:border-[#D4AF37]/40 p-6 sm:p-8 transition-colors">
+                <div className="flex items-center justify-between gap-4 mb-5">
+                  <h3 className="font-serif text-2xl font-semibold text-[#FAF3E0]">
+                    {item.title}
+                  </h3>
+                  <Sparkles className="w-5 h-5 text-[#D4AF37] shrink-0" />
                 </div>
-                <div className="rounded-2xl bg-[#1A160B] border border-[#D4AF37]/35 p-4">
-                  <span className="text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold">
-                    After
-                  </span>
-                  <p className="text-sm text-[#F3E5AB] mt-1.5 font-medium">{item.after}</p>
+
+                <div className="grid sm:grid-cols-2 gap-4 mb-6">
+                  <div className="rounded-2xl bg-[#121212] border border-[#2A2A2A] p-4">
+                    <span className="text-[11px] uppercase tracking-wider text-[#FAF3E0]/50 font-semibold">
+                      Before
+                    </span>
+                    <p className="text-sm text-[#FAF3E0]/80 mt-1.5">{item.before}</p>
+                  </div>
+                  <div className="rounded-2xl bg-[#1A160B] border border-[#D4AF37]/35 p-4">
+                    <span className="text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold">
+                      After
+                    </span>
+                    <p className="text-sm text-[#F3E5AB] mt-1.5 font-medium">{item.after}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between text-xs text-[#FAF3E0]/60">
+                  <span>{item.duration}</span>
+                  <button
+                    onClick={() => onOpenBooking({ service: item.title })}
+                    className="inline-flex items-center gap-1 text-[#D4AF37] hover:text-[#F3E5AB] font-semibold"
+                  >
+                    Book This Look <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
-
-              <div className="flex items-center justify-between text-xs text-[#FAF3E0]/60">
-                <span>{item.duration}</span>
-                <button
-                  onClick={() => onOpenBooking({ service: item.title })}
-                  className="inline-flex items-center gap-1 text-[#D4AF37] hover:text-[#F3E5AB] font-semibold"
-                >
-                  Book This Look <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
+            </ScrollCard>
           ))}
         </div>
       </div>

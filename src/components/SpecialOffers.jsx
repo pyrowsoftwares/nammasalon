@@ -1,5 +1,6 @@
 import React from 'react';
 import { Sparkles, Calendar } from 'lucide-react';
+import ScrollCard from './ScrollCard';
 
 const offers = [
   {
@@ -39,35 +40,34 @@ export default function SpecialOffers({ onOpenBooking }) {
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
-          {offers.map((offer) => (
-            <div
-              key={offer.title}
-              className="relative flex flex-col justify-between rounded-3xl bg-[#1A1A1A] border border-[#D4AF37]/30 p-7 overflow-hidden hover:border-[#D4AF37] transition-colors"
-            >
-              <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-[#C2185B] text-white text-[11px] font-semibold tracking-wider uppercase mb-5">
-                  {offer.badge}
-                </span>
+          {offers.map((offer, idx) => (
+            <ScrollCard key={offer.title} index={idx}>
+              <div className="relative h-full flex flex-col justify-between rounded-3xl bg-[#1A1A1A] border border-[#D4AF37]/30 p-7 overflow-hidden hover:border-[#D4AF37] transition-colors">
+                <div>
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#C2185B] text-white text-[11px] font-semibold tracking-wider uppercase mb-5">
+                    {offer.badge}
+                  </span>
 
-                <h3 className="font-serif text-2xl font-bold text-[#FAF3E0]">
-                  {offer.title}
-                </h3>
-                <p className="text-xs uppercase tracking-wider text-[#D4AF37] mt-1.5 font-semibold">
-                  {offer.subtitle}
-                </p>
-                <p className="text-sm text-[#FAF3E0]/75 mt-4 leading-relaxed">
-                  {offer.description}
-                </p>
+                  <h3 className="font-serif text-2xl font-bold text-[#FAF3E0]">
+                    {offer.title}
+                  </h3>
+                  <p className="text-xs uppercase tracking-wider text-[#D4AF37] mt-1.5 font-semibold">
+                    {offer.subtitle}
+                  </p>
+                  <p className="text-sm text-[#FAF3E0]/75 mt-4 leading-relaxed">
+                    {offer.description}
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => onOpenBooking({ service: offer.title })}
+                  className="mt-7 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E5C07B] text-[#0A0A0A] font-semibold text-sm hover:shadow-[0_0_24px_rgba(212,175,55,0.4)] transition-all"
+                >
+                  <Calendar className="w-4 h-4" />
+                  Claim Package
+                </button>
               </div>
-
-              <button
-                onClick={() => onOpenBooking({ service: offer.title })}
-                className="mt-7 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E5C07B] text-[#0A0A0A] font-semibold text-sm hover:shadow-[0_0_24px_rgba(212,175,55,0.4)] transition-all"
-              >
-                <Calendar className="w-4 h-4" />
-                Claim Package
-              </button>
-            </div>
+            </ScrollCard>
           ))}
         </div>
       </div>

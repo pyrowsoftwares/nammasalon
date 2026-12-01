@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Search, Sparkles, Calendar, Check, ShoppingBag } from 'lucide-react';
 import { salonServices } from '../data/services';
+import ScrollCard from './ScrollCard';
 
 export default function Services({ onBookMultiple, genderFilter = 'All' }) {
   const [activeCategory, setActiveCategory] = useState(salonServices[0].category);
@@ -149,74 +150,75 @@ export default function Services({ onBookMultiple, genderFilter = 'All' }) {
                 </h3>
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {sub.items.map((item) => {
+                  {sub.items.map((item, idx) => {
                     const isSelected = selectedBag.includes(item.name);
                     return (
-                      <div
-                        key={`${sub.title}-${item.name}`}
-                        className={`flex flex-col justify-between rounded-2xl p-6 border transition-all duration-300 ${
-                          isSelected
-                            ? 'bg-[#1A160B] border-[#D4AF37]'
-                            : 'bg-[#1A1A1A] border-[#2A2A2A] hover:border-[#D4AF37]/45'
-                        }`}
-                      >
-                        <div>
-                          <div className="flex items-start justify-between gap-3 mb-2.5">
-                            <h4 className="font-serif text-lg font-semibold text-[#FAF3E0] leading-snug">
-                              {item.name}
-                            </h4>
-                            {item.tag && (
-                              <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#D4AF37]/15 text-[#F3E5AB] border border-[#D4AF37]/30">
-                                <Sparkles className="w-3 h-3 text-[#D4AF37]" />
-                                {item.tag}
-                              </span>
-                            )}
-                          </div>
-
-                          <p className="text-sm text-[#FAF3E0]/70 leading-relaxed mb-5">
-                            {item.description}
-                          </p>
-                        </div>
-
-                        <div className="pt-4 border-t border-[#2A2A2A] flex flex-wrap items-center justify-between gap-3">
+                      <ScrollCard key={`${sub.title}-${item.name}`} index={idx}>
+                        <div
+                          className={`h-full flex flex-col justify-between rounded-2xl p-6 border transition-colors duration-300 ${
+                            isSelected
+                              ? 'bg-[#1A160B] border-[#D4AF37]'
+                              : 'bg-[#1A1A1A] border-[#2A2A2A] hover:border-[#D4AF37]/45'
+                          }`}
+                        >
                           <div>
-                            <span className="text-[10px] uppercase tracking-wider text-[#FAF3E0]/50 block">
-                              Price
-                            </span>
-                            <span className="text-base sm:text-lg font-bold text-[#F3E5AB]">
-                              {item.price}
-                            </span>
+                            <div className="flex items-start justify-between gap-3 mb-2.5">
+                              <h4 className="font-serif text-lg font-semibold text-[#FAF3E0] leading-snug">
+                                {item.name}
+                              </h4>
+                              {item.tag && (
+                                <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#D4AF37]/15 text-[#F3E5AB] border border-[#D4AF37]/30">
+                                  <Sparkles className="w-3 h-3 text-[#D4AF37]" />
+                                  {item.tag}
+                                </span>
+                              )}
+                            </div>
+
+                            <p className="text-sm text-[#FAF3E0]/70 leading-relaxed mb-5">
+                              {item.description}
+                            </p>
                           </div>
 
-                          <div className="flex items-center gap-2 shrink-0">
-                            <button
-                              onClick={() => toggleBag(item.name)}
-                              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${
-                                isSelected
-                                  ? 'bg-[#D4AF37] text-[#0A0A0A] border-[#D4AF37]'
-                                  : 'bg-[#121212] text-[#F3E5AB] border-[#D4AF37]/40 hover:bg-[#D4AF37]/15'
-                              }`}
-                            >
-                              {isSelected ? (
-                                <>
-                                  <Check className="w-3.5 h-3.5" />
-                                  Added
-                                </>
-                              ) : (
-                                '+ Add'
-                              )}
-                            </button>
+                          <div className="pt-4 border-t border-[#2A2A2A] flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                              <span className="text-[10px] uppercase tracking-wider text-[#FAF3E0]/50 block">
+                                Price
+                              </span>
+                              <span className="text-base sm:text-lg font-bold text-[#F3E5AB]">
+                                {item.price}
+                              </span>
+                            </div>
 
-                            <button
-                              onClick={() => onBookMultiple([item.name])}
-                              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E5C07B] text-[#0A0A0A] text-xs font-semibold hover:shadow-[0_0_16px_rgba(212,175,55,0.4)] transition-all"
-                            >
-                              <Calendar className="w-3.5 h-3.5" />
-                              Book
-                            </button>
+                            <div className="flex items-center gap-2 shrink-0">
+                              <button
+                                onClick={() => toggleBag(item.name)}
+                                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${
+                                  isSelected
+                                    ? 'bg-[#D4AF37] text-[#0A0A0A] border-[#D4AF37]'
+                                    : 'bg-[#121212] text-[#F3E5AB] border-[#D4AF37]/40 hover:bg-[#D4AF37]/15'
+                                }`}
+                              >
+                                {isSelected ? (
+                                  <>
+                                    <Check className="w-3.5 h-3.5" />
+                                    Added
+                                  </>
+                                ) : (
+                                  '+ Add'
+                                )}
+                              </button>
+
+                              <button
+                                onClick={() => onBookMultiple([item.name])}
+                                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E5C07B] text-[#0A0A0A] text-xs font-semibold hover:shadow-[0_0_16px_rgba(212,175,55,0.4)] transition-all"
+                              >
+                                <Calendar className="w-3.5 h-3.5" />
+                                Book
+                              </button>
+                            </div>
                           </div>
                         </div>
-                      </div>
+                      </ScrollCard>
                     );
                   })}
                 </div>

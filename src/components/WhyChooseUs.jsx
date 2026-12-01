@@ -1,5 +1,6 @@
 import React from 'react';
 import { Award, ShieldCheck, Sparkles, Crown } from 'lucide-react';
+import ScrollCard from './ScrollCard';
 
 const pillars = [
   {
@@ -42,23 +43,22 @@ export default function WhyChooseUs() {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {pillars.map((pillar) => {
+          {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
-              <div
-                key={pillar.title}
-                className="group rounded-2xl bg-[#181818] border border-[#2A2A2A] hover:border-[#D4AF37]/50 p-6 transition-all duration-300 hover:-translate-y-1"
-              >
-                <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center mb-5 group-hover:bg-[#D4AF37]/20 transition-colors">
-                  <Icon className="w-6 h-6 text-[#D4AF37]" />
+              <ScrollCard key={pillar.title} index={idx}>
+                <div className="group h-full rounded-2xl bg-[#181818] border border-[#2A2A2A] hover:border-[#D4AF37]/50 p-6 transition-colors duration-300">
+                  <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center mb-5 group-hover:bg-[#D4AF37]/20 transition-colors">
+                    <Icon className="w-6 h-6 text-[#D4AF37]" />
+                  </div>
+                  <h3 className="font-serif text-xl font-semibold text-[#FAF3E0] mb-2">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm text-[#FAF3E0]/70 leading-relaxed">
+                    {pillar.description}
+                  </p>
                 </div>
-                <h3 className="font-serif text-xl font-semibold text-[#FAF3E0] mb-2">
-                  {pillar.title}
-                </h3>
-                <p className="text-sm text-[#FAF3E0]/70 leading-relaxed">
-                  {pillar.description}
-                </p>
-              </div>
+              </ScrollCard>
             );
           })}
         </div>
