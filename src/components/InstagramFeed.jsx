@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Play, Instagram, X, ExternalLink, ChevronLeft, ChevronRight, Volume2 } from 'lucide-react';
 import ScrollCard from './ScrollCard';
 
@@ -29,6 +29,14 @@ export default function InstagramFeed() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [activeIndex, setActiveIndex] = useState(null);
+  const carouselRef = useRef(null);
+
+  const scrollCarousel = (direction) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const step = Math.max(el.clientWidth * 0.75, 290);
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const primaryUrl = import.meta.env.VITE_INSTAGRAM_FEED_URL || '/api/instagram-feed';
@@ -55,7 +63,7 @@ export default function InstagramFeed() {
         }
 
         const videos = items.filter((item) => item.media_type === 'VIDEO' && item.media_url);
-        const selected = (videos.length > 0 ? videos : items).slice(0, 6);
+        const selected = (videos.length > 0 ? videos : items).slice(0, 12);
 
         const mapped = selected.map((item) => ({
           id: item.id,
@@ -117,23 +125,46 @@ export default function InstagramFeed() {
             </h2>
           </div>
 
-          <a
-            href={INSTAGRAM_PROFILE_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#D4AF37]/50 text-[#F3E5AB] text-sm font-medium hover:bg-[#D4AF37]/10 transition-all self-start sm:self-auto"
-          >
-            <Instagram className="w-4 h-4" />
-            Follow on Instagram
-          </a>
+          <div className="flex items-center gap-3 self-start sm:self-auto">
+            {!loading && reels.length > 1 && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollCarousel(-1)}
+                  aria-label="Scroll reels left"
+                  className="w-10 h-10 rounded-full border border-[#D4AF37]/40 bg-[#141414] text-[#F3E5AB] hover:bg-[#D4AF37]/15 flex items-center justify-center transition-colors"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollCarousel(1)}
+                  aria-label="Scroll reels right"
+                  className="w-10 h-10 rounded-full border border-[#D4AF37]/40 bg-[#141414] text-[#F3E5AB] hover:bg-[#D4AF37]/15 flex items-center justify-center transition-colors"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+            )}
+
+            <a
+              href={INSTAGRAM_PROFILE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#D4AF37]/50 text-[#F3E5AB] text-sm font-medium hover:bg-[#D4AF37]/10 transition-all"
+            >
+              <Instagram className="w-4 h-4" />
+              Follow on Instagram
+            </a>
+          </div>
         </div>
 
         {loading && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[0, 1, 2].map((skeleton) => (
+          <div className="flex gap-5 overflow-hidden">
+            {[0, 1, 2, 3].map((skeleton) => (
               <div
                 key={skeleton}
-                className="aspect-[9/16] rounded-3xl bg-[#141414] border border-[#2A2A2A] animate-pulse p-6 flex flex-col justify-between"
+                className="shrink-0 w-[72vw] sm:w-[270px] lg:w-[290px] aspect-[9/16] rounded-3xl bg-[#141414] border border-[#2A2A2A] animate-pulse p-6 flex flex-col justify-between"
               >
                 <div className="h-6 w-28 rounded-full bg-[#222]" />
                 <div className="self-center w-16 h-16 rounded-full bg-[#222]" />
@@ -168,9 +199,16 @@ export default function InstagramFeed() {
         )}
 
         {!loading && !error && reels.length > 0 && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            ref={carouselRef}
+            className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {reels.map((reel, idx) => (
-              <ScrollCard key={reel.id} index={idx}>
+              <ScrollCard
+                key={reel.id}
+                index={idx}
+                className="shrink-0 w-[72vw] sm:w-[270px] lg:w-[290px] snap-start"
+              >
                 <button
                   type="button"
                   onClick={() => setActiveIndex(idx)}
