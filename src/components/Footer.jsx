@@ -69,7 +69,7 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-3">
               {[
-                { icon: Instagram, href: 'https://instagram.com', label: 'Instagram' },
+                { icon: Instagram, href: 'https://www.instagram.com/namma_salon_karaikal/', label: 'Instagram' },
                 { icon: Facebook, href: 'https://facebook.com', label: 'Facebook' },
                 { icon: Youtube, href: 'https://youtube.com', label: 'YouTube' },
                 { icon: MessageCircle, href: 'https://wa.me/919566230568', label: 'WhatsApp' },

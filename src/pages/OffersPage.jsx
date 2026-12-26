@@ -16,7 +16,7 @@ export default function OffersPage({ onOpenBooking }) {
           </h1>
           <p className="text-sm sm:text-base text-[#FAF3E0]/70 mt-2 max-w-2xl">
             Claim limited-slot packages and explore our most-watched transformations on
-            Instagram @nammasalon.
+            Instagram @namma_salon_karaikal.
           </p>
         </div>
       </section>
