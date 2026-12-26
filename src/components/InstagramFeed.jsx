@@ -31,17 +31,20 @@ export default function InstagramFeed() {
   const [activeIndex, setActiveIndex] = useState(null);
 
   useEffect(() => {
-    const feedUrl = import.meta.env.VITE_INSTAGRAM_FEED_URL || '/api/instagram-feed';
+    const primaryUrl = import.meta.env.VITE_INSTAGRAM_FEED_URL || '/api/instagram-feed';
     let cancelled = false;
 
-    fetch(feedUrl)
-      .then((res) => {
-        const contentType = res.headers.get('content-type') || '';
-        if (!res.ok || !contentType.includes('application/json')) {
-          return Promise.reject(new Error(`HTTP ${res.status}`));
-        }
-        return res.json();
-      })
+    const fetchJson = async (url) => {
+      const res = await fetch(url);
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      return res.json();
+    };
+
+    fetchJson(primaryUrl)
+      .catch(() => (primaryUrl === '/instagram-feed.json' ? Promise.reject() : fetchJson('/instagram-feed.json')))
       .then((payload) => {
         if (cancelled) return;
         const items = Array.isArray(payload) ? payload : payload?.data;
